@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiran Prajapat | AI Dashboard Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0d1117;
+    --card: #111827;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+    --glow: #1d4ed8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(59,130,246,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
+    animation: bgShift 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(3%, 3%); }
+  }
+
+  /* GRID OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content { max-width: 720px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(59,130,246,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(59,130,246,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(59,130,246,0.5);
+    background: rgba(59,130,246,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SERVICES */
+  .services-section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 56px;
+    line-height: 1.1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(59,130,246,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(59,130,246,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  .projects-section {
+    padding: 100px 60px;
+    background: var(--surface);
+  }
+
+  .projects-inner { max-width: 1200px; margin: 0 auto; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .project-card:hover {
+    border-color: rgba(59,130,246,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .project-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(59,130,246,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .tag {
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    color: var(--blue);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .skill-item:hover {
+    border-color: rgba(59,130,246,0.4);
+    background: rgba(59,130,246,0.05);
+    transform: translateY(-2px);
+  }
+
+  .skill-emoji { font-size: 1.5rem; display: block; margin-bottom: 8px; }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 100px 60px;
+    background: var(--surface);
+  }
+
+  .contact-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 60px;
+    margin-top: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(59,130,246,0.06) 0%, transparent 60%);
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-item span { color: var(--text); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p { color: var(--muted); font-size: 0.85rem; }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero-stats { gap: 24px; }
+    .services-section, .skills-section { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-section { padding: 60px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-section { padding: 60px 24px; }
+    .contact-card { padding: 36px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KP.</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://fiverr.com/kiranprajapat" class="btn-primary" style="padding:10px 20px;font-size:0.85rem;">Hire on Fiverr</a>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative;z-index:1;">
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for freelance work
+    </div>
+    <h1>AI Dashboard<br><span>Developer</span></h1>
+    <p class="hero-sub">
+      I turn your business data into powerful, interactive dashboards using Claude AI. 
+      Clean. Fast. Delivered in days — not weeks.
+    </p>
+    <div class="hero-actions">
+      <a href="https://fiverr.com/kiranprajapat" class="btn-primary">
+        💼 Hire Me on Fiverr
+      </a>
+      <a href="#projects" class="btn-secondary">
+        View My Work →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Dashboards Built</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Days Avg. Delivery</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" style="position:relative;z-index:1;">
+<div class="services-section">
+  <p class="section-label reveal">What I Do</p>
+  <h2 class="section-title reveal">Services I Offer</h2>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3>AI Business Dashboard</h3>
+      <p>Custom KPI, sales, and revenue dashboards powered by Claude AI. Turn your raw data into clear, actionable insights.</p>
+      <span class="service-tag">→ Delivered in 2–3 days</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">📦</div>
+      <h3>Inventory & Stock Tracker</h3>
+      <p>Real-time stock monitoring with low-stock alerts and reorder suggestions. Never run out of stock again.</p>
+      <span class="service-tag">→ Works in browser instantly</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">💰</div>
+      <h3>Finance Dashboard</h3>
+      <p>Profit/loss, cash flow, and expense category tracking dashboards for small businesses and freelancers.</p>
+      <span class="service-tag">→ Excel & HTML formats</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🛒</div>
+      <h3>E-Commerce Analytics</h3>
+      <p>Orders, returns, customer trends, and product performance dashboards for online store owners.</p>
+      <span class="service-tag">→ Upload your CSV & go</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">📈</div>
+      <h3>Data Analysis Report</h3>
+      <p>Send me your Excel or CSV file. I'll return a clean, visual analysis report with insights and recommendations.</p>
+      <span class="service-tag">→ PDF or Word format</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">👥</div>
+      <h3>HR & Employee Dashboard</h3>
+      <p>Attendance, performance, leave tracking, and payroll summary dashboards for growing teams.</p>
+      <span class="service-tag">→ Easy to use & update</span>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects">
+<div class="projects-section">
+  <div class="projects-inner">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal">Recent Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-number">01</div>
+        <h3>Retail Sales Dashboard</h3>
+        <p>Complete sales analytics dashboard showing daily revenue, top-selling products, and monthly growth trends. Built with Claude AI and delivered as an interactive HTML file.</p>
+        <div class="project-tags">
+          <span class="tag">Claude AI</span>
+          <span class="tag">HTML</span>
+          <span class="tag">Sales Analytics</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">02</div>
+        <h3>Inventory Management System</h3>
+        <p>Real-time stock tracker with automated low-stock alerts, reorder suggestions, and supplier-wise performance metrics for a retail client.</p>
+        <div class="project-tags">
+          <span class="tag">Claude AI</span>
+          <span class="tag">Inventory</span>
+          <span class="tag">Alerts</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">03</div>
+        <h3>Finance Expense Tracker</h3>
+        <p>Interactive personal and business finance dashboard with category-wise spending analysis, savings goals, and monthly comparisons.</p>
+        <div class="project-tags">
+          <span class="tag">Claude AI</span>
+          <span class="tag">Finance</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">04</div>
+        <h3>HR Attendance Dashboard</h3>
+        <p>Employee attendance, leave tracking, and performance summary dashboard for a 50-person company. Easy to update and share.</p>
+        <div class="project-tags">
+          <span class="tag">Claude AI</span>
+          <span class="tag">HR Analytics</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" style="position:relative;z-index:1;">
+<div class="skills-section">
+  <p class="section-label reveal">Tech Stack</p>
+  <h2 class="section-title reveal">Tools & Technologies</h2>
+  <div class="skills-grid">
+    <div class="skill-item reveal"><span class="skill-emoji">🤖</span>Claude AI (Opus 4)</div>
+    <div class="skill-item reveal"><span class="skill-emoji">🐍</span>Python</div>
+    <div class="skill-item reveal"><span class="skill-emoji">📊</span>Pandas</div>
+    <div class="skill-item reveal"><span class="skill-emoji">📉</span>Plotly</div>
+    <div class="skill-item reveal"><span class="skill-emoji">🌐</span>HTML / CSS / JS</div>
+    <div class="skill-item reveal"><span class="skill-emoji">📗</span>Excel</div>
+    <div class="skill-item reveal"><span class="skill-emoji">📋</span>Google Sheets</div>
+    <div class="skill-item reveal"><span class="skill-emoji">🚀</span>Streamlit</div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+<div class="contact-section">
+  <div class="contact-inner">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Ready to build your<br>dashboard?</h2>
+    <div class="contact-card reveal">
+      <p style="color:var(--muted);font-size:1rem;line-height:1.7;">
+        Send me your data and tell me what you need.<br>
+        I'll deliver a professional dashboard in <strong style="color:var(--text);">2–4 days.</strong>
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">📞 <span>+91-9672872954</span></div>
+        <div class="contact-item">✉️ <span>kkumar9672@gmail.com</span></div>
+        <div class="contact-item">📍 <span>Navi Mumbai, India</span></div>
+      </div>
+      <div style="margin-top:36px;">
+        <a href="https://fiverr.com/kiranprajapat" class="btn-primary" style="font-size:1rem;padding:16px 36px;">
+          💼 Order on Fiverr
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span class="footer-brand">Kiran Prajapat</span></p>
+  <p style="color:var(--muted);font-size:0.85rem;">AI Dashboard Developer · Navi Mumbai, India</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
